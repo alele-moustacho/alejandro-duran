@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alejandro Duran · réseaux et systèmes</title>
+<meta name="description" content="Alejandro Duran, étudiant ingénieur en réseaux et systèmes à la HEIA-FR. Projets, formation, parcours.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://alele-moustacho.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:title" content="Alejandro Duran · réseaux et systèmes">
+<meta property="og:description" content="Étudiant ingénieur en réseaux et systèmes à la HEIA-FR. Projets, formation, parcours.">
+<meta property="og:url" content="https://alele-moustacho.github.io/">
+<meta property="og:image" content="https://alele-moustacho.github.io/img/tpi-face.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/polices.css">
+<style>
+:root{--p:#ecebe5;--p2:#e3e1d9;--i:#141413;--g:#6d6b64;--l:#c9c6bc;--y:#f1c40f;--m:'IBM Plex Mono',ui-monospace,monospace;--s:'Instrument Sans',system-ui,sans-serif;--pad:clamp(16px,3vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--p);color:var(--i);font:400 16px/1.5 var(--s);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--y)}
+.m{font-family:var(--m);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.g{color:var(--g)}
+.mk{background:linear-gradient(transparent 58%,var(--y) 58%,var(--y) 92%,transparent 92%)}
+
+/* barre */
+.bar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;padding:10px var(--pad);background:var(--p);border-bottom:1px solid var(--i)}
+.bar nav{display:flex;gap:18px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+
+/* entête */
+.hd{display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--i)}
+.hd .name{grid-column:1/9;padding:var(--pad);border-right:1px solid var(--i)}
+.hd h1{font:700 clamp(64px,13.5vw,220px)/.82 var(--s);font-stretch:75%;letter-spacing:-.02em;text-transform:uppercase}
+.hd .lead{max-width:34ch;font-size:clamp(18px,1.6vw,22px);line-height:1.35;margin-top:clamp(24px,4vw,56px)}
+.hd .id{grid-column:9/13;display:flex;flex-direction:column}
+.hd .id figure{border-bottom:1px solid var(--i);aspect-ratio:4/5;overflow:hidden;position:relative}
+.hd .id figure.ph0{background:#fff;display:flex;align-items:center;justify-content:center}
+.hd .id figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.hd .id figcaption{position:absolute;left:10px;bottom:8px;color:#fff;mix-blend-mode:difference}
+dl.kv{display:grid;grid-template-columns:auto 1fr}
+dl.kv dt,dl.kv dd{padding:9px var(--pad) 9px 0;border-bottom:1px solid var(--l)}
+dl.kv dt{padding-left:var(--pad)}
+dl.kv>*:nth-last-child(-n+2){border-bottom:0}
+
+/* panneau de ports */
+.panel{border-bottom:1px solid var(--i);padding:18px var(--pad);display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:var(--p2)}
+.ports{display:grid;grid-template-columns:repeat(12,minmax(26px,38px));grid-auto-rows:30px;gap:8px 6px}
+.port{position:relative;border:1px solid var(--i);background:#2a2926;border-radius:2px;cursor:default;display:block}
+.port::before{content:"";position:absolute;left:22%;right:22%;top:28%;bottom:18%;background:#0e0e0d;border-radius:1px}
+.port i{position:absolute;top:3px;width:4px;height:3px;background:#3b3a36}
+.port i:first-child{left:3px}.port i:last-child{right:3px}
+.port.up{cursor:pointer}
+.port.up i:first-child{background:var(--y);animation:act 2.4s steps(1) infinite;animation-delay:var(--d,0s)}
+.port.up i:last-child{background:var(--y)}
+.port.up:hover,.port.up:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+@keyframes act{0%{opacity:1}7%{opacity:.15}12%{opacity:1}55%{opacity:.2}58%{opacity:1}}
+.pinfo{min-height:2.6em}
+.pinfo b{font-weight:500}
+
+/* sections */
+section{border-bottom:1px solid var(--i)}
+.sh{display:grid;grid-template-columns:repeat(12,1fr);padding:var(--pad) var(--pad) 18px;gap:0 20px;align-items:end}
+.sh .n{grid-column:1/3}
+.sh h2{grid-column:3/10;font:700 clamp(36px,5.5vw,84px)/.9 var(--s);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.sh .r{grid-column:10/13;text-align:right}
+
+/* index des travaux */
+.ix{border-top:1px solid var(--i)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:16px var(--pad);border-bottom:1px solid var(--l);cursor:pointer;align-items:baseline;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:inherit;font:inherit}
+.row:hover,.row[aria-expanded=true]{background:var(--p2)}
+.row .c1{grid-column:1/2}
+.row .c2{grid-column:2/7;font:600 clamp(22px,2.4vw,34px)/1.05 var(--s);font-stretch:85%;text-transform:uppercase}
+.row .c3{grid-column:7/10}
+.row .c4{grid-column:10/12}
+.row .c5{grid-column:12/13;text-align:right}
+.row .pm{display:inline-block;transition:transform .3s}
+.row[aria-expanded=true] .pm{transform:rotate(45deg)}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.det.open{grid-template-rows:1fr;border-bottom:1px solid var(--i)}
+.det>div{overflow:hidden}
+.di{display:grid;grid-template-columns:repeat(12,1fr);gap:28px 20px;padding:12px var(--pad) var(--pad)}
+.di .txt{grid-column:2/6}
+.di .txt p{margin-bottom:14px;max-width:46ch}
+.di .txt ul{list-style:none;border-top:1px solid var(--l);margin-top:18px}
+.di .txt li{padding:7px 0;border-bottom:1px solid var(--l);font-size:15px}
+.di .spec{margin-top:18px}
+.di .spec dt,.di .spec dd{padding:6px 0;border-bottom:1px solid var(--l)}
+.di .spec dt{padding-right:16px}
+.di .figs{grid-column:6/13;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-content:start}
+.fig{grid-column:span 3;cursor:zoom-in}
+.fig.w{grid-column:span 6}
+.fig.t{grid-column:span 2}
+.fig img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--p2);border:1px solid var(--l)}
+.fig.w img{aspect-ratio:auto}
+.fig.p img{aspect-ratio:3/4}
+.fig.s img{object-fit:contain;background:#fff}
+.fig figcaption{padding-top:6px}
+.term{grid-column:span 6;background:#141413;color:#d9d6cc;font:13px/1.7 var(--m);padding:18px 20px;white-space:pre;overflow-x:auto}
+.term b{color:var(--y);font-weight:400}
+
+/* aperçu au survol */
+.pv{position:fixed;z-index:30;width:300px;pointer-events:none;opacity:0;transition:opacity .2s;border:1px solid var(--i)}
+.pv.on{opacity:1}
+@media (hover:none),(max-width:900px){.pv{display:none}}
+
+/* formation */
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--i)}
+.yr{padding:20px var(--pad) var(--pad);border-right:1px solid var(--i)}
+.yr:last-child{border-right:0}
+.yr h3{font:600 20px/1.1 var(--s);margin-bottom:4px}
+.yr .sem{margin-top:22px;margin-bottom:6px}
+.yr ul{list-style:none}
+.yr li{padding:6px 0;border-bottom:1px solid var(--l);font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.yr li span:last-child{white-space:nowrap}
+.lg{display:flex;gap:28px;flex-wrap:wrap;padding:16px var(--pad);border-top:1px solid var(--i)}
+.labs{border-top:1px solid var(--i)}
+.lab{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:12px var(--pad);border-bottom:1px solid var(--l)}
+.lab:last-child{border-bottom:0}
+.lab .a{grid-column:1/3}.lab .b{grid-column:3/7;font-weight:600}.lab .c{grid-column:7/13}
+.sk2 .lab .a{grid-column:1/4}.sk2 .lab .c{grid-column:4/10}.sk2 .lab .d{grid-column:10/13;text-align:right}
+
+/* compétences */
+.sk{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--i)}
+.sk>div{padding:20px var(--pad) var(--pad);border-right:1px solid var(--i)}
+.sk>div:last-child{border-right:0}
+.sk h3{font:600 20px/1.1 var(--s);margin:6px 0 14px}
+.sk p{font-size:15px;line-height:1.55}
+
+/* parcours */
+.tl .lab .b{font-weight:600}
+
+/* hors service */
+.hs{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding:0 var(--pad) var(--pad);border-top:1px solid var(--i);padding-top:var(--pad)}
+.hs .txt{grid-column:1/5;font-size:clamp(18px,1.6vw,22px);line-height:1.4}
+.hs .ph{grid-column:5/13;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hs .ph img{aspect-ratio:4/5;max-height:340px;object-fit:cover;width:100%}
+
+/* contact */
+.ct{padding:var(--pad)}
+.ct a.mail{display:block;font:700 clamp(30px,7.4vw,124px)/.9 var(--s);font-stretch:75%;text-transform:uppercase;text-decoration:none;word-break:break-all;letter-spacing:-.01em}
+.ct a.mail:hover{background:var(--y)}
+.ct .x{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:28px}
+footer{padding:14px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* visionneuse */
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto}
+dialog::backdrop{background:rgba(20,20,19,.92)}
+dialog img{max-width:94vw;max-height:86vh;object-fit:contain;background:#fff}
+dialog p{color:#ecebe5;padding-top:10px}
+
+@media (max-width:900px){
+ .bar{grid-template-columns:1fr auto}.bar nav{display:none}
+ .hd .name,.hd .id{grid-column:1/-1;border-right:0}
+ .hd .id figure{aspect-ratio:16/11;border-top:1px solid var(--i)}
+ .panel{grid-template-columns:1fr}.ports{grid-template-columns:repeat(12,1fr);gap:6px 4px}
+ .sh h2{grid-column:1/-1;margin-top:8px}.sh .n{grid-column:1/7}.sh .r{grid-column:7/13}
+ .row .c1{grid-column:1/3}.row .c2{grid-column:3/13}.row .c3{grid-column:3/9;margin-top:6px}.row .c4{grid-column:9/12;margin-top:6px}.row .c5{grid-column:12/13}
+ .di .txt,.di .figs{grid-column:1/-1}
+ .yrs,.sk{grid-template-columns:1fr}.yr,.sk>div{border-right:0;border-bottom:1px solid var(--i)}.yr:last-child,.sk>div:last-child{border-bottom:0}
+ .lab .a,.lab .b,.lab .c,.sk2 .lab .a,.sk2 .lab .c,.sk2 .lab .d{grid-column:1/-1;text-align:left}
+ .hs .txt,.hs .ph{grid-column:1/-1}.hs .ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.hs .ph .fig{flex:0 0 62%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hs .ph .fig{grid-column:auto}.amb{grid-column:span 6;margin:0}
+.amb svg{width:100%;height:auto;display:block;border:1px solid var(--l);background:var(--p2)}
+.amb line,.amb circle,.amb path{fill:none;stroke:var(--i);stroke-width:2}
+.amb .ds{stroke-dasharray:14 10;animation:ds 1s linear infinite}
+.amb .pt line{stroke-width:1}
+.amb text{font:11px var(--m);letter-spacing:.06em;text-anchor:middle;fill:var(--g)}
+.amb .bd{fill:#fff}.amb .cx{fill:var(--i);stroke:none}.amb .wn{fill:var(--p2)}
+.amb .bk{fill:var(--y);stroke:var(--i);stroke-width:1.5;animation:bk .6s steps(1) infinite}
+.amb .wh{animation:wh .7s linear infinite}.amb .wh circle{fill:#fff}
+.amb .van{animation:vn 9s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes ds{to{stroke-dashoffset:-24}}
+@keyframes bk{50%{fill:var(--p2)}}
+@keyframes wh{to{transform:rotate(360deg)}}
+@keyframes vn{0%,12%{transform:translateX(20px)}40%,55%{transform:translateX(240px)}85%,100%{transform:translateX(460px)}}
+.amb text{fill:var(--i)}.amb .pt text{fill:var(--g)}
+.amb .bx{fill:#fff;stroke:var(--i);stroke-width:2}
+.amb .cr{transform-box:fill-box;transform-origin:50% 100%;animation:cr 10s ease-in-out infinite}
+.amb .wv{animation:wv 1.2s ease-out infinite}.amb .w2{animation-delay:.3s}
+.amb .bg{animation:bg 10s cubic-bezier(.4,0,.6,1) infinite}
+.amb .bb{animation:bb 10s ease-out infinite}.amb .bb ellipse,.amb .bb circle{fill:#fff}
+.amb .hit{opacity:0;animation:hit 10s steps(1) infinite}
+.amb .ok{opacity:0;animation:okk 10s steps(1) infinite}.amb .ok rect{fill:var(--y);stroke:var(--i);stroke-width:1.5}
+@keyframes cr{0%,20%{transform:none}23%{transform:translateX(-22px) rotate(-7deg)}28%,100%{transform:none}}
+@keyframes wv{0%{opacity:1}100%{opacity:.1}}
+@keyframes bg{0%{transform:translateX(-40px)}22%{transform:translateX(395px)}35%,100%{transform:translateX(60px)}}
+@keyframes bb{0%,22%{transform:none;opacity:1}35%{transform:translateY(-90px) rotate(-300deg);opacity:0}100%{opacity:0}}
+@keyframes hit{0%,22%{opacity:0}22.5%,27.5%{opacity:1}28%,100%{opacity:0}}
+@keyframes okk{0%,25%{opacity:0}25.5%,46%{opacity:1}46.5%,100%{opacity:0}}
+.amb .pr text{font-size:15px;font-weight:500;opacity:0}
+.amb .t1{animation:t1 16s steps(1) infinite}.amb .t2{animation:t2 16s steps(1) infinite}.amb .t3{animation:t3 16s steps(1) infinite}
+@keyframes t1{0%{opacity:1}25%,100%{opacity:0}}@keyframes t2{0%{opacity:0}25%{opacity:1}50%,100%{opacity:0}}@keyframes t3{0%{opacity:0}50%,100%{opacity:1}}
+.amb .lk{animation:lk 16s steps(1) infinite}
+@keyframes lk{0%,25%,50%{stroke-dasharray:5 6}4%,29%,54%,100%{stroke-dasharray:none}}
+.amb .l4{animation:lk 16s steps(1) infinite,l4 16s steps(1) infinite}
+@keyframes l4{0%{opacity:1}75%{opacity:.2}95%{opacity:1}}
+.amb .rt circle{fill:#fff}.amb .dn{animation:dn 16s steps(1) infinite}
+@keyframes dn{0%{fill:#fff}75%,85%{fill:var(--y)}80%,90%{fill:#fff}95%{fill:#fff}}
+.amb .lt{text-anchor:start}.amb .rtx{text-anchor:end}
+.amb .hl{fill:var(--y);stroke:none;opacity:0;animation:hl 16s steps(1) infinite}
+.amb .s2{opacity:0;animation:hl 16s steps(1) infinite}.amb .s1{animation:s1 16s steps(1) infinite}
+.amb .al{opacity:0;animation:al 16s steps(1) infinite}
+@keyframes hl{0%{opacity:0}76%{opacity:1}95%{opacity:0}}
+@keyframes s1{0%{opacity:1}76%{opacity:0}95%{opacity:1}}
+@keyframes al{0%{opacity:0}79%{opacity:1}95%{opacity:0}}
+.amb .fr{fill:none;stroke:var(--i);stroke-width:2}
+.amb .leg{stroke-width:5;stroke-linecap:round;opacity:0;animation:leg 10s steps(1) infinite}
+@keyframes leg{0%,20.5%{opacity:0}21%,28%{opacity:1}28.5%,100%{opacity:0}}
+.amb .pl{stroke-width:1.5;stroke-dasharray:2 5;animation:pl 1s linear infinite}
+@keyframes pl{to{stroke-dashoffset:-14}}
+.amb .led{fill:#3c9a4b;stroke:#fff;stroke-width:1.5}
+.amb .l2{animation:l2 16s steps(1) infinite}
+@keyframes l2{0%{fill:#3c9a4b}76%{fill:#d33}97%{fill:#3c9a4b}}
+.amb .ex path{fill:var(--y);stroke:var(--i);stroke-width:1.5}
+.amb .ex{opacity:0;transform-box:fill-box;transform-origin:center;animation:ex 16s ease-out infinite}
+@keyframes ex{0%,73%{opacity:0;transform:scale(.2)}76%{opacity:1;transform:scale(1.5)}81%{opacity:0;transform:scale(2)}100%{opacity:0}}
+.amb .pr text{text-anchor:end}
+.agil{grid-column:span 6;font-size:15px;line-height:1.55;border-left:3px solid var(--y);padding:4px 0 4px 14px;max-width:60ch}
+.mb img{mix-blend-mode:multiply;border:0!important;background:none!important;aspect-ratio:auto!important}
+.amb .sn{opacity:0;animation:sn 10s steps(1) infinite}
+@keyframes sn{0%{opacity:0}50%{opacity:1}98%{opacity:0}}
+.amb .pk rect{fill:#fff;stroke:var(--i);stroke-width:1.5}.amb .pk .lk2{fill:var(--i);stroke:none}.amb .pk path{stroke-width:1.5}
+.amb .pk{animation:pk 2.1s linear infinite}.amb .k2{animation-delay:-.7s}.amb .k3{animation-delay:-1.4s}
+@keyframes pk{from{transform:translateX(430px)}to{transform:translateX(-30px)}}
+.amb .ln{fill:rgba(255,255,255,.35);stroke-width:3}.amb .hd{stroke-width:5;stroke-linecap:round}
+.amb .mg{animation:mg .5s ease-in-out infinite alternate}
+@keyframes mg{from{transform:translate(-3px,0)}to{transform:translate(3px,-2px)}}
+.amb .qq{font-size:13px;animation:bk .8s steps(1) infinite}
+.amb .ok2{opacity:0;animation:ok2 10s steps(1) infinite}.amb .ok2 rect{fill:var(--y);stroke:var(--i);stroke-width:1.5}
+@keyframes ok2{0%{opacity:0}66%{opacity:1}97%{opacity:0}}
+</style>
+</head>
+<body>
+
+<header class="bar m">
+ <span>Alejandro Duran</span>
+ <nav><a href="#travaux">Travaux</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+ <span>Fribourg <span id="clk">--:--</span></span>
+</header>
+
+<div class="hd">
+ <div class="name">
+  <p class="m g">Fiche AD-27 · révision 12.2026</p>
+  <h1 style="margin-top:18px">Alejandro<br>Duran</h1>
+  <p class="lead">Étudiant ingénieur en réseaux et systèmes à la HEIA-FR, bachelor en 2027. À l'école je monte des réseaux, à la maison je les casse pour comprendre comment ils tiennent. Cette page sort de mon propre serveur.</p>
+ </div>
+ <div class="id">
+  <figure class="ph0"><span class="m g">Portrait à venir</span></figure>
+  <dl class="kv">
+   <dt class="m g">Formation</dt><dd>Bachelor HES-SO, ISC, orientation réseaux et systèmes</dd>
+   <dt class="m g">Avant</dt><dd>CFC d'informaticien et maturité professionnelle</dd>
+   <dt class="m g">Langues</dt><dd>Français et espagnol natifs, anglais professionnel</dd>
+   <dt class="m g">Cherche</dt><dd>Un premier poste en réseau, systèmes ou sécurité</dd>
+  </dl>
+ </div>
+</div>
+
+<div class="panel" aria-label="Accès rapide">
+ <p class="m">Panneau<br>d'accès</p>
+ <div class="ports" id="ports"></div>
+ <p class="m pinfo" id="pinfo" aria-live="polite">Survole un port allumé<br><span class="g">10 up · 14 shutdown</span></p>
+</div>
+
+<section id="travaux">
+ <div class="sh"><p class="m n">01 / Travaux</p><h2>Ce que j'ai construit</h2><p class="m g r">2023 à 2026<br>clique sur une ligne</p></div>
+ <div class="ix" id="ix"></div>
+</section>
+
+<section id="competences">
+ <div class="sh"><p class="m n">02 / Compétences</p><h2>Ce que je sais faire</h2><p class="m g r">vu en cours, testé en labo<br>ou en production</p></div>
+ <div class="labs sk2">
+<div class="lab"><p class="m g a">01 · Commutation</p><p class="c">Ethernet jusqu'au 10 Gbit/s et plus, bridging, Spanning Tree, VLAN 802.1Q, routage inter-VLAN, Wi-Fi</p><p class="m g d">Réseaux IP 1</p></div>
+<div class="lab"><p class="m g a">02 · Routage</p><p class="c">RIP v2, OSPF multi-areas avec résumés, EIGRP, BGP et ses politiques, HSRP, IPv6, NAT44, NAT64 et DNS64</p><p class="m g d">Réseaux IP, Archi. réseaux, TPI</p></div>
+<div class="lab"><p class="m g a">03 · Réseaux programmables</p><p class="c">SDN, OpenFlow (pipeline, tables, messages), SD-WAN</p><p class="m g d">Architecture des réseaux</p></div>
+<div class="lab"><p class="m g a">04 · Opérateur et radio</p><p class="c">XGS-PON, DWDM, protection 1+1, bilan de liaison LTE, 5G autonome (Open5GS, srsRAN), lignes, bruit, dB et dBm, antennes</p><p class="m g d">CER, Sys. de communication, PS5</p></div>
+<div class="lab"><p class="m g a">05 · Voix et média</p><p class="c">SIP, SDP, RTP, IMS avec Kamailio, VoNR, WebRTC avec STUN et TURN, QoS et DSCP</p><p class="m g d">Services IT, PS4, PS5</p></div>
+<div class="lab"><p class="m g a">06 · Sécurité</p><p class="c">Chiffrement symétrique, hachage, Diffie-Hellman, RSA, PKI, Kyber (post-quantique), VPN IPsec et GRE, pare-feu FortiGate et SonicWall, RADIUS, injection SQL, CVE et gestion des vulnérabilités, 3GPP TS 33.501</p><p class="m g d">Sécurité IT, PS5</p></div>
+<div class="lab"><p class="m g a">07 · Supervision</p><p class="c">FCAPS, SNMPv3, NetFlow, métrologie, PRTG, Wireshark, iperf, analyseur optique JDSU</p><p class="m g d">Admin. de réseaux, TPI, CER</p></div>
+<div class="lab"><p class="m g a">08 · Services</p><p class="c">DNS, DHCP, HTTP, mail, QUIC, sockets TCP et UDP</p><p class="m g d">Réseaux IP, Sys. d'information</p></div>
+<div class="lab"><p class="m g a">09 · Systèmes</p><p class="c">Linux et Ubuntu, Proxmox et LXC, VMware ESXi, Docker, Windows, Active Directory, Microsoft 365, Azure, Exchange, sauvegarde et restauration</p><p class="m g d">Ekco, serveur maison</p></div>
+<div class="lab"><p class="m g a">10 · Code</p><p class="c">Python (Netmiko, sockets), PowerShell, Go, Java, C, SQL Oracle, Django, Node.js, WebSockets, Git</p><p class="m g d">Cours et projets</p></div>
+<div class="lab"><p class="m g a">11 · Matériel</p><p class="c">STM32 avec FreeRTOS, MQTT et Node-RED, VHDL sur FPGA, bus AXI4, architecture des ordinateurs, programmation concurrente</p><p class="m g d">Sys. embarqués, Sys. numériques</p></div>
+<div class="lab"><p class="m g a">12 · Méthode</p><p class="c">Plans et journaux de tests, documentation technique, méthodes agiles, UML, gestion de projet</p><p class="m g d">Projets de semestre, EMF</p></div>
+ </div>
+</section>
+
+<section id="parcours" class="tl">
+ <div class="sh"><p class="m n">03 / Parcours</p><h2>D'où je viens</h2><p class="m g r">2020 à aujourd'hui</p></div>
+ <div class="labs">
+  <div class="lab"><p class="m g a">2024 à 2027</p><p class="b">HEIA-FR, Fribourg</p><p class="c">Bachelor HES-SO en informatique et systèmes de communication, orientation réseaux et systèmes.</p></div>
+  <div class="lab"><p class="m g a">2023</p><p class="b">Ekco, Dublin</p><p class="c">Stage de quatre mois au service desk. Support de niveau 1, Active Directory, Office 365, Azure, préparation des postes.</p></div>
+  <div class="lab"><p class="m g a">2020 à 2024</p><p class="b">École des Métiers de Fribourg</p><p class="c">CFC d'informaticien d'entreprise avec maturité professionnelle. Travail de fin d'apprentissage, NetMove-Infra.</p></div>
+ </div>
+</section>
+
+<section id="hors">
+ <div class="sh"><p class="m n">04 / Hors service</p><h2>Quand je ne câble pas</h2><p class="m g r">photos perso</p></div>
+ <div class="hs">
+  <p class="txt">Je cherche les endroits où mon téléphone n'a plus de réseau. Plusieurs jours de marche avec la tente sur le dos, une ligne à l'eau au bord d'un lac, une ville que je ne connais pas encore. Le reste du temps je garde les cages en unihockey, je joue au basket et l'imprimante 3D tourne dans un coin.</p>
+  <div class="ph">
+   <figure class="fig"><img src="img/rando.jpg" alt="Randonnée avec la tente sur le dos" loading="lazy"><figcaption class="m g">Tente sur le dos</figcaption></figure>
+   <figure class="fig"><img src="img/peche.jpg" alt="Pêche au bord d'un lac" loading="lazy"><figcaption class="m g">Au bord du lac</figcaption></figure>
+   <figure class="fig"><img src="img/voyage.jpg" alt="Alhambra de Grenade" loading="lazy"><figcaption class="m g">Grenade</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="sh"><p class="m n">05 / Contact</p><h2>On en parle&nbsp;?</h2><p class="m g r">e-mail ou LinkedIn</p></div>
+ <div class="ct">
+  <a class="mail" href="mailto:alejandroduran1001@gmail.com">alejandroduran1001<br>@gmail.com</a>
+  <div class="x m"><a href="https://www.linkedin.com/in/alejandro-duran-798274353" target="_blank" rel="noopener">LinkedIn ↗</a><span class="g">Fribourg, Suisse · permis de conduire</span></div>
+ </div>
+</section>
+
+<footer class="m g"><span>Hébergé sur GitHub Pages, code source ouvert</span><span>Écrit à la main, sans framework ni traceur</span></footer>
+
+<img class="pv" id="pv" alt="">
+<dialog id="dlg"><img id="dimg" alt=""><p class="m" id="dcap"></p></dialog>
+
+<script src="app.js"></script>
+
+</body>
+</html>

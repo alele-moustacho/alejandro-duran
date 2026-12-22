@@ -1,0 +1,67 @@
+/* Portfolio d'Alejandro Duran : projets, panneau de ports, visionneuse, heure. Aucun traceur. */
+var P=[
+{id:"5g",no:"01",t:"Sécurité d'un réseau 5G privé",c:"HEIA-FR · projet de semestre 5",y:"2026",r:"Seul",pv:"img/5g-baie.jpg",
+ p:["Audit de sécurité du réseau 5G autonome du laboratoire, entièrement open source. Je suis parti de l'inventaire des composants jusqu'aux corrections appliquées sur la vraie installation.","Chaque test a sa fiche, ses preuves (captures, sorties de commandes) et son verdict, rangés dans un journal de tests versionné avec Git."],
+ s:[["Cœur","Open5GS"],["Radio","srsRAN, USRP, UERANSIM"],["Voix","Kamailio IMS, VoNR"],["Référence","3GPP TS 33.501"]],
+ l:["Analyse de l'infrastructure et de ce qu'elle expose","Mise à l'épreuve avec des scripts d'attaque, déni de service compris","Analyse du trafic, dont une partie passait en clair","Corrections appliquées pour fermer ces failles"],x:"g5",xf:1,
+ f:[["img/phases.jpg","Les cinq phases de l'audit, de la reconnaissance aux correctifs","fig w mb"]]},
+{id:"tpi",no:"02",t:"NetMove-Infra",c:"EMF · travail de fin d'apprentissage",y:"2024",r:"Seul",pv:"img/tpi-face.jpg",
+ p:["Un rack réseau mobile pour que les apprentis puissent s'exercer au routage sans toucher au réseau de l'école. Ils y branchent leur propre infrastructure pour faire leurs tests et les exercices que je leur ai transmis. Un script Python reconfigure tout le rack en SSH en quelques minutes et PRTG surveille l'ensemble.","J'ai câblé, étiqueté et documenté chaque équipement, puis rédigé les exercices pour les apprentis."],
+ s:[["Routeurs","Cisco ISR 4300"],["Switchs","Catalyst 3750 et 1000"],["Pare-feu","SonicWall TZ 270"],["Supervision","PRTG"]],
+ l:["Trois labs prêts, OSPF multi-areas, EIGRP et RIP v2","Bascule de tout le réseau avec Netmiko","Capteurs ICMP et dépendances pour éviter les cascades d'alertes","Exercices rédigés pour les apprentis"],x:"tpi",
+ f:[["img/tpi-abr.jpg","Routeurs ABR et backbone","fig"],["img/tpi-int.jpg","Routeurs internes et câblage","fig"]]},
+{id:"gs",no:"03",t:"GreenSoft",c:"HEIA-FR · projet de semestre 4",y:"2026",r:"Groupe de quatre",pv:"img/gs-schema.svg?v=2",
+ p:["L'infrastructure d'une entreprise fictive répartie entre Fribourg, Lausanne et Dublin, maquettée sur du vrai matériel dans une salle de l'école.","Dublin tourne en IPv6 seul avec NAT64, Lausanne est relié par un tunnel L2TPv3, et une PDU pilotée en SNMPv3 coupe ce qui ne sert pas pour économiser de l'énergie."],
+ s:[["Sites","Fribourg, Lausanne, Dublin"],["Routage","OSPF, HSRP, BGP"],["Adressage","IPv4, IPv6, NAT44, NAT64"],["Sécurité","FortiGate redondants, RADIUS"]],
+ l:["Double pare-feu et double accès Internet","VLAN par service, QoS pour la voix","DNS, DHCP, RADIUS, web et mail sur une VM","Supervision PRTG et scripts PowerShell"],
+ f:[["img/gs-schema.svg?v=2","Schéma physique de la maquette, version 3, redessiné","fig w s"]]},
+{id:"lab",no:"04",t:"Serveur maison",c:"Projet personnel",y:"2026",r:"Seul",pv:null,
+ p:["Un PC fixe recyclé en hyperviseur pour pratiquer ce que j'apprends en cours. Il n'est joignable que par Tailscale, le réseau local est fermé."],
+ s:[["Hyperviseur","Proxmox VE 9"],["Invités","Conteneurs LXC"],["Accès","Tailscale uniquement"],["GPU","Partagé avec un conteneur"]],
+ l:["Modèles de langage locaux avec Ollama","Veille d'emploi automatique avec rapport du matin","Simulateur d'entretien vocal","Sauvegardes et mises à jour de sécurité automatiques"],
+ term:'<b>~$</b> services\nollama      actif   modèles de langage locaux\nveille      minuté  rapport chaque matin\nentretien   actif   simulateur vocal\n\n<b>~$</b> accès\nvia VPN uniquement, aucun port ouvert sur Internet'},
+{id:"sx",no:"05",t:"SanixDelta",c:"EMF · mandat pour un vrai client",y:"2023–24",r:"Mandat",pv:null,
+ p:["Une application web pour gérer les transports de personnes à mobilité réduite, construite sur BonitaSoft pour un client réel dont les demandes changeaient d'une semaine à l'autre.","J'ai repris le code d'un prédécesseur, corrigé ce qui bloquait et avancé par petites livraisons, avec une revue client à chaque étape."],
+ s:[["Plateforme","BonitaSoft"],["Méthode","Agile, revues client"]],
+ l:["Demandes de transport, planification, chauffeurs","Reprise et correction d'un code existant","Livraisons courtes validées par le client"],f:[],x:"sx",n:"Le client changeait ses demandes presque chaque semaine. Une fonction validée le lundi pouvait être remise en question la revue suivante. J'ai appris à livrer par petits morceaux, à montrer souvent ce qui marchait et à repartir sur la nouvelle version sans tout casser."}
+];
+var AMB='<figure class="amb"><svg viewBox="0 0 600 190" role="img" aria-label="Un véhicule de transport passe de la demande à l\'arrivée"><g class="rd"><line x1="0" y1="160" x2="600" y2="160"/><line class="ds" x1="0" y1="174" x2="600" y2="174"/></g><g class="pt"><line x1="80" y1="160" x2="80" y2="118"/><line x1="300" y1="160" x2="300" y2="118"/><line x1="520" y1="160" x2="520" y2="118"/><text x="80" y="108">DEMANDE</text><text x="300" y="108">PLANIFIÉ</text><text x="520" y="108">ARRIVÉE</text></g><g class="van"><path class="bd" d="M0 140V100a6 6 0 0 1 6-6h74l20 18h12a6 6 0 0 1 6 6v22z"/><path class="wn" d="M82 99l14 13H82z"/><path class="cx" d="M32 110h8v-8h8v8h8v8h-8v8h-8v-8h-8z"/><rect class="bk" x="58" y="86" width="12" height="8"/><g class="wh" style="transform-origin:25px 148px"><circle cx="25" cy="148" r="12"/><line x1="25" y1="138" x2="25" y2="158"/></g><g class="wh" style="transform-origin:95px 148px"><circle cx="95" cy="148" r="12"/><line x1="95" y1="138" x2="95" y2="158"/></g></g></svg><figcaption class="m g">Fig. 05.1 · un trajet, de la demande à l\'arrivée</figcaption></figure>';
+var G5='<figure class="amb"><svg viewBox="0 0 600 220" role="img" aria-label="La baie du labo 5G renvoie une attaque d\'un coup de pied"><line x1="0" y1="205" x2="600" y2="205"/><g class="cr"><path class="wv" d="M494 14a18 18 0 0 1 26 0"/><path class="wv w2" d="M486 6a30 30 0 0 1 42 0"/><line class="leg" x1="452" y1="192" x2="408" y2="186"/><image href="img/5g-baie.jpg" x="440" y="25" width="135" height="180" preserveAspectRatio="xMidYMid slice"/><rect class="fr" x="440" y="25" width="135" height="180"/></g><g class="bg"><g class="bb"><ellipse cx="0" cy="178" rx="20" ry="13"/><circle cx="22" cy="174" r="7"/><line x1="-10" y1="190" x2="-16" y2="200"/><line x1="0" y1="191" x2="0" y2="202"/><line x1="10" y1="190" x2="16" y2="200"/><text x="0" y="156">DoS</text></g></g><g class="hit"><line x1="404" y1="168" x2="390" y2="156"/><line x1="400" y1="182" x2="384" y2="182"/><line x1="404" y1="196" x2="390" y2="208"/></g><g class="ok"><rect x="150" y="40" width="136" height="24"/><text x="218" y="57">ATTAQUE BLOQUÉE</text></g><g class="sn"><g class="pk"><rect x="-13" y="112" width="26" height="16"/><rect class="lk2" x="-4" y="119" width="8" height="6"/><path d="M-3 119v-2a3 3 0 0 1 6 0v2"/></g><g class="pk k2"><rect x="-13" y="112" width="26" height="16"/><rect class="lk2" x="-4" y="119" width="8" height="6"/><path d="M-3 119v-2a3 3 0 0 1 6 0v2"/></g><g class="pk k3"><rect x="-13" y="112" width="26" height="16"/><rect class="lk2" x="-4" y="119" width="8" height="6"/><path d="M-3 119v-2a3 3 0 0 1 6 0v2"/></g><g class="mg"><circle class="ln" cx="230" cy="120" r="24"/><line class="hd" x1="247" y1="137" x2="270" y2="160"/><text class="qq" x="230" y="96">???</text><text x="262" y="182">SNIFFER</text></g><g class="ok2"><rect x="140" y="40" width="156" height="24"/><text x="218" y="57">TRAFIC CHIFFRÉ</text></g></g></svg><figcaption class="m g">Fig. 01.1 · la baie du labo 5G renvoie une attaque, puis bloque une écoute du trafic</figcaption></figure>';
+var NM='<figure class="amb"><svg viewBox="0 0 600 300" role="img" aria-label="PRTG surveille les routeurs du rack, change de protocole et détecte une panne"><svg x="30" y="10" width="140" height="280" viewBox="330 380 470 940" preserveAspectRatio="xMidYMid slice"><image href="img/tpi-face.jpg" width="1200" height="1600"/></svg><rect class="fr" x="30" y="10" width="140" height="280"/><line class="pl" x1="300" y1="70" x2="118" y2="50"/><line class="pl" x1="300" y1="100" x2="118" y2="76"/><line class="pl" x1="300" y1="130" x2="118" y2="120"/><line class="pl" x1="300" y1="160" x2="118" y2="251"/><line class="pl" x1="300" y1="190" x2="118" y2="275"/><circle class="led" cx="112" cy="50" r="5"/><circle class="led" cx="112" cy="76" r="5"/><circle class="led" cx="112" cy="120" r="5"/><circle class="led l2" cx="112" cy="251" r="5"/><circle class="led" cx="112" cy="275" r="5"/><g class="ex"><path d="M112 233l5 12 13-4-8 11 10 8-13 1 1 13-9-9-9 9 1-13-13-1 10-8-8-11 13 4z"/></g><rect class="bx" x="300" y="40" width="290" height="190"/><text class="lt" x="314" y="30">PRTG · CAPTEURS PING</text><g class="pr"><text class="t1" x="576" y="30">OSPF</text><text class="t2" x="576" y="30">EIGRP</text><text class="t3" x="576" y="30">RIP V2</text></g><text class="lt" x="314" y="74">RT5 · INT</text><text class="rtx" x="576" y="74">OK</text><text class="lt" x="314" y="104">RT3 · ABR</text><text class="rtx" x="576" y="104">OK</text><text class="lt" x="314" y="134">BACKBONE</text><text class="rtx" x="576" y="134">OK</text><text class="lt" x="314" y="164">RT2 · ABR</text><rect class="hl" x="304" y="150" width="282" height="20"/><text class="lt" x="314" y="164">RT2 · ABR</text><text class="rtx s1" x="576" y="164">OK</text><text class="rtx s2" x="576" y="164">DOWN</text><text class="lt" x="314" y="194">RT4 · INT</text><text class="rtx" x="576" y="194">OK</text><text class="lt al" x="300" y="255">PANNE SUR RT2 · ALERTE ENVOYÉE</text></svg><figcaption class="m g">Fig. 02.3 · PRTG relié aux routeurs du rack, bascule OSPF, EIGRP puis RIP v2, et une panne détectée</figcaption></figure>';
+var ANIM={sx:AMB,g5:G5,tpi:NM};
+var ix=document.getElementById('ix'),pv=document.getElementById('pv');
+P.forEach(function(o){
+ var b=document.createElement('button');b.className='row';b.id='p-'+o.id;b.setAttribute('aria-expanded','false');
+ b.innerHTML='<span class="m g c1">'+o.no+'</span><span class="c2">'+o.t+'</span><span class="m g c3">'+o.c+'</span><span class="m c4">'+o.y+' · '+o.r+'</span><span class="m c5"><span class="pm">+</span></span>';
+ var d=document.createElement('div');d.className='det';
+ var figs=(o.f||[]).map(function(f,k){return '<figure class="'+f[2]+'"><img src="'+f[0]+'" alt="'+f[1]+'" loading="lazy"><figcaption class="m g">Fig. '+o.no+'.'+(k+1+(o.xf?1:0))+' · '+f[1]+'</figcaption></figure>';}).join('');
+ if(o.term)figs+='<div class="term">'+o.term+'</div>';if(o.x)figs=o.xf?ANIM[o.x]+figs:figs+ANIM[o.x];if(o.n)figs+='<p class="agil">'+o.n+'</p>';
+ d.innerHTML='<div><div class="di"><div class="txt">'+o.p.map(function(x){return '<p>'+x+'</p>';}).join('')+'<dl class="kv spec">'+o.s.map(function(x){return '<dt class="m g">'+x[0]+'</dt><dd>'+x[1]+'</dd>';}).join('')+'</dl><ul>'+o.l.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div><div class="figs">'+figs+'</div></div></div>';
+ b.onclick=function(){var op=d.classList.toggle('open');b.setAttribute('aria-expanded',op);pv.classList.remove('on');};
+ if(o.pv){b.onmouseenter=function(){pv.src=o.pv;pv.classList.add('on');};b.onmouseleave=function(){pv.classList.remove('on');};}
+ ix.appendChild(b);ix.appendChild(d);
+});
+addEventListener('mousemove',function(e){pv.style.left=Math.min(e.clientX+24,innerWidth-320)+'px';pv.style.top=Math.min(e.clientY+16,innerHeight-240)+'px';});
+
+/* panneau : 24 ports, impairs en haut comme sur un vrai switch */
+var map={1:['5g','Sécurité 5G'],3:['tpi','NetMove-Infra'],5:['gs','GreenSoft'],7:['lab','Serveur maison'],9:['sx','SanixDelta'],2:['#competences','Compétences'],4:['#parcours','Parcours'],6:['#hors','Hors service'],8:['#contact','Contact'],10:['mail','E-mail']};
+var po=document.getElementById('ports'),pi=document.getElementById('pinfo'),def=pi.innerHTML;
+for(var r=0;r<2;r++)for(var c=0;c<12;c++){(function(n){
+ var a=document.createElement('a');a.className='port';a.innerHTML='<i></i><i></i>';
+ var t=map[n];
+ if(t){a.classList.add('up');a.tabIndex=0;a.style.setProperty('--d',(Math.random()*2.4).toFixed(2)+'s');
+  a.href=t[0]=='mail'?'mailto:alejandroduran1001@gmail.com':(t[0][0]=='#'?t[0]:'#p-'+t[0]);
+  a.setAttribute('aria-label','Port '+n+', '+t[1]);
+  var info='<b>Gi1/0/'+n+'</b> · up · 1 Gbit/s<br>'+t[1];
+  a.onmouseenter=a.onfocus=function(){pi.innerHTML=info;};a.onmouseleave=a.onblur=function(){pi.innerHTML=def;};
+  if(t[0][0]!='#'&&t[0]!='mail')a.onclick=function(){var b=document.getElementById('p-'+t[0]);if(b.getAttribute('aria-expanded')=='false')b.click();};
+ }else{a.setAttribute('aria-hidden','true');a.onmouseenter=function(){pi.innerHTML='<b>Gi1/0/'+n+'</b> · administratively down<br><span class="g">libre pour la suite</span>';};a.onmouseleave=function(){pi.innerHTML=def;};}
+ po.appendChild(a);})(r==0?c*2+1:c*2+2);}
+
+/* visionneuse */
+var dlg=document.getElementById('dlg');
+document.addEventListener('click',function(e){var f=e.target.closest('.fig');if(!f)return;var im=f.querySelector('img');document.getElementById('dimg').src=im.src;document.getElementById('dcap').textContent=(f.querySelector('figcaption')||{}).textContent||'';dlg.showModal();});
+dlg.onclick=function(){dlg.close();};
+
+/* heure de Fribourg */
+function tk(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('fr-CH',{timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit'});}tk();setInterval(tk,15000);
