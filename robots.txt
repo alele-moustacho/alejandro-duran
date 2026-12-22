@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://alele-moustacho.github.io/sitemap.xml

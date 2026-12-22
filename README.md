@@ -2,7 +2,7 @@
 
 Étudiant ingénieur en réseaux et systèmes à la HEIA-FR (Bachelor en 2027).
 
-En ligne : https://alele-moustacho.github.io
+En ligne : https://alele-moustacho.github.io/alejandro-duran/
 
 Page écrite à la main en HTML, CSS et JavaScript, sans framework ni traceur. Les polices sont hébergées avec le site
 et une politique de sécurité du contenu n'autorise que les ressources du site lui-même.
